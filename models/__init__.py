@@ -1,10 +1,7 @@
-# -*- coding: utf-8 -*-
-"""
-models package
-包含深度学习模型定义
-"""
+# models/__init__.py
+from .unet_convlstm import UNetConvLSTM
 
-from .unet import UNet
-from .deeplabv3plus import DeepLabV3Plus
-
-__all__ = ['UNet', 'DeepLabV3Plus']
+def build_model(name: str, num_classes: int, mode: str):
+    if name.lower() == "unet_convlstm":
+        return UNetConvLSTM(num_classes=num_classes, mode=mode, base=32)
+    raise ValueError(f"Unknown model: {name}")
